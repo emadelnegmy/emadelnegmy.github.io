@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign-in complete</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p>Copy the full address below and give it to your assistant through the secure field it sends you. It works for a few minutes only. Nothing on this page is sent anywhere.</p>
+  <textarea id="u" readonly rows="4" cols="80"></textarea>
+  <button type="button" id="copy">Copy</button>
+  <script>
+    var field = document.getElementById("u");
+    field.value = location.href;
+    document.getElementById("copy").addEventListener("click", function () {
+      var text = field.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        return;
+      }
+      field.focus();
+      field.select();
+      document.execCommand("copy");
+    });
+  </script>
+</body>
+</html>
